@@ -1,0 +1,25 @@
+﻿<Window x:Class="Новотек.Авторизация"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Новотек"
+        mc:Ignorable="d"
+                Title="Авторизация" Height="355" Width="295" Background="#FFCAF5FF">
+    <Grid Height="434" VerticalAlignment="Top">
+        <StackPanel Margin="0,0,0,66">
+            <TextBlock Margin="17,17,23,283" TextWrapping="Wrap" VerticalAlignment="Top">
+             <Run FontSize="25"  Foreground="#FF476DA9" FontWeight="ExtraBold">Для входа в систему введите логин и пароль</Run>
+            </TextBlock>
+        </StackPanel>
+
+        <TextBlock Text="Логин:" Margin="64,126,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <TextBox Name="tbLogin" HorizontalAlignment="Left" Height="23" Margin="64,148,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="158"/>
+
+        <TextBlock Text="Пароль:" Margin="64,180,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <PasswordBox Name="tbPassword" HorizontalAlignment="Left" Height="24" Margin="64,200,0,0" VerticalAlignment="Top" Width="158"/>
+
+        <Button Content="Войти" Background="White" HorizontalAlignment="Left" Margin="40,249,0,0" VerticalAlignment="Top" Width="79" Click="Button_Click" />
+        <Button Content="Отмена" Background="White" HorizontalAlignment="Left" Margin="184,251,0,0" VerticalAlignment="Top" Width="79"/>
+    </Grid>
+</Window>

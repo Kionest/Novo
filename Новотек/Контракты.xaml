@@ -1,0 +1,36 @@
+﻿<Window x:Class="Новотек.Контракты"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Новотек"
+        mc:Ignorable="d"
+        Title="Контракты" Height="340" Width="960">
+    <Grid Background="#FFCAF5FF">
+
+        <DataGrid Name ="Контракт" HorizontalAlignment="Left" Height="121" AutoGenerateColumns="False" Margin="18,26,0,0" VerticalAlignment="Top" Width="666">
+            <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding ContractsID}" Header="ID контракта"/>
+                <DataGridTextColumn Binding="{Binding PropertiesID}" Header="ID недвижимости"/>
+                <DataGridTextColumn Binding="{Binding start_date}" Header="Дата заключения"/>
+                <DataGridTextColumn Binding="{Binding end_date}" Header="Дата окончания"/>
+                <DataGridTextColumn Binding="{Binding monthly_rent}" Header="Месячный платеж"/>
+                <DataGridTextColumn Binding="{Binding deposit}" Header="Депозит"/>
+                <DataGridTextColumn Binding="{Binding status}" Header="Статус"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <TextBox Name ="tbID"   HorizontalAlignment="Left" Height="23" Margin="752,42,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120"/>
+        <TextBox Name ="tbN"   HorizontalAlignment="Left" Height="23" Margin="752,78,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120"/>
+        <TextBox Name ="tbC"   HorizontalAlignment="Left" Height="23" Margin="752,113,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120"/>
+        <TextBox Name ="tbE"   HorizontalAlignment="Left" Height="23" Margin="752,150,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120"/>
+        <TextBox Name ="tbP"   HorizontalAlignment="Left" Height="23" Margin="752,186,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" />
+        <TextBox Name ="tbZ"   HorizontalAlignment="Left" Height="23" Margin="752,218,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" />
+        <TextBox Name ="tbL"   HorizontalAlignment="Left" Height="23" Margin="752,252,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" />
+        <Button Content="Добавить"  HorizontalAlignment="Left" Margin="83,182,0,0" VerticalAlignment="Top" Width="75"  Background="White" />
+        <Button Content="Удалить" HorizontalAlignment="Left" Margin="200,182,0,0" VerticalAlignment="Top" Width="75"  Background="White" />
+        <Button Content="Обновить" HorizontalAlignment="Left" Margin="318,182,0,0" VerticalAlignment="Top" Width="75" Background="White" />
+
+
+
+    </Grid>
+</Window>

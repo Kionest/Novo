@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="22e687d572ac414da30dcec7b632941c" Name="Diagram1" ZoomLevel="77">
+        <EntityTypeShape EntityType="NovoModel.Accounting_entries" Width="1.5" PointX="13.75" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="NovoModel.Bank_accounts" Width="1.5" PointX="13.875" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="NovoModel.Contracts" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="NovoModel.Employees" Width="1.5" PointX="11.25" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="NovoModel.owners" Width="1.5" PointX="3.125" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="NovoModel.Payments" Width="1.5" PointX="7.25" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="NovoModel.Positions" Width="1.5" PointX="9.125" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NovoModel.Role" Width="1.5" PointX="9.5" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="NovoModel.Salaries" Width="1.5" PointX="13.75" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="NovoModel.Tenants" Width="1.5" PointX="6.375" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="NovoModel.Users" Width="1.5" PointX="9.375" PointY="4.125" IsExpanded="true" />
+        <AssociationConnector Association="NovoModel.FK__Accountin__Bank___6477ECF3" ManuallyRouted="false" />
+        <AssociationConnector Association="NovoModel.FK__Contracts__Tenan__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="NovoModel.FK__Payments__Contra__52593CB8" ManuallyRouted="false" />
+        <AssociationConnector Association="NovoModel.FK__Employees__posit__3E52440B" ManuallyRouted="false" />
+        <AssociationConnector Association="NovoModel.FK__Salaries__employ__59063A47" ManuallyRouted="false" />
+        <AssociationConnector Association="NovoModel.FK__Salaries__positi__59FA5E80" ManuallyRouted="false" />
+        <AssociationConnector Association="NovoModel.FK__Users__RoleID__398D8EEE" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="NovoModel.Properties1" Width="1.5" PointX="3.375" PointY="3.75" />
+        <AssociationConnector Association="NovoModel.FK__Contracts__Prope__4CA063621" />
+        <AssociationConnector Association="NovoModel.FK__Propertie__owner__45F365D31" />
+        <EntityTypeShape EntityType="NovoModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="8.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

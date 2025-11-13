@@ -1,0 +1,33 @@
+﻿<Window x:Class="Новотек.Платежи"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Новотек"
+        mc:Ignorable="d"
+        Title="Платежи" Height="400" Width="760">
+    <Grid Background="#FFCAF5FF">
+
+        <DataGrid Name ="Платеж" HorizontalAlignment="Left" Height="256" AutoGenerateColumns="False" Margin="23,40,0,0" VerticalAlignment="Top" Width="574">
+            <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding PaymentsID}" Header="ID платежа"/>
+                <DataGridTextColumn Binding="{Binding ContractsID}" Header="ID контракта"/>
+                <DataGridTextColumn Binding="{Binding amount}" Header="Сумма"/>
+                <DataGridTextColumn Binding="{Binding payment_date}" Header="Дата платежа"/>
+                <DataGridTextColumn Binding="{Binding status}" Header="Статус"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <TextBox Name ="tbID"   HorizontalAlignment="Left" Height="23" Margin="617,54,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120"/>
+        <TextBox Name ="tbA"   HorizontalAlignment="Left" Height="23" Margin="617,84,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120"/>
+        <TextBox Name ="tbN"   HorizontalAlignment="Left" Height="23" Margin="617,112,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120"/>
+        <TextBox Name ="tbC"   HorizontalAlignment="Left" Height="23" Margin="617,147,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120"/>
+        <TextBox Name ="tbE"   HorizontalAlignment="Left" Height="23" Margin="617,184,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120"/>
+
+        <Button Content="Добавить"  HorizontalAlignment="Left" Margin="180,315,0,0" VerticalAlignment="Top" Width="75"  Background="White" />
+        <Button Content="Удалить" HorizontalAlignment="Left" Margin="280,315,0,0" VerticalAlignment="Top" Width="75"  Background="White" />
+        <Button Content="Обновить" HorizontalAlignment="Left" Margin="383,315,0,0" VerticalAlignment="Top" Width="75" Background="White" />
+
+
+
+    </Grid>
+</Window>

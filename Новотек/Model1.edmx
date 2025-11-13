@@ -1,0 +1,813 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Хранилище NovoModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Accounting_entries">
+          <Key>
+            <PropertyRef Name="Accounting_entriesID" />
+          </Key>
+          <Property Name="Accounting_entriesID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="entry_date" Type="date" Nullable="false" />
+          <Property Name="Bank_accounts" Type="int" />
+          <Property Name="amount" Type="decimal" Precision="15" Scale="2" Nullable="false" />
+          <Property Name="description" Type="text" Nullable="false" />
+          <Property Name="document_number" Type="varchar" MaxLength="100" />
+          <Property Name="category" Type="varchar" MaxLength="100" />
+          <Property Name="status" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="Bank_accounts">
+          <Key>
+            <PropertyRef Name="Bank_accounts" />
+          </Key>
+          <Property Name="Bank_accounts" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="account_number" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="bank_name" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="currency" Type="varchar" MaxLength="3" />
+          <Property Name="balance" Type="decimal" Precision="15" Scale="2" />
+        </EntityType>
+        <EntityType Name="Contracts">
+          <Key>
+            <PropertyRef Name="ContractsID" />
+          </Key>
+          <Property Name="ContractsID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PropertiesID" Type="int" />
+          <Property Name="TenantsID" Type="int" />
+          <Property Name="start_date" Type="date" Nullable="false" />
+          <Property Name="end_date" Type="date" Nullable="false" />
+          <Property Name="monthly_rent" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="deposit" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="status" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="Employees">
+          <Key>
+            <PropertyRef Name="employee_id" />
+          </Key>
+          <Property Name="employee_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Fullname" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="positionID" Type="int" />
+          <Property Name="birthday" Type="date" Nullable="false" />
+          <Property Name="salary" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="phone" Type="varchar" MaxLength="20" />
+          <Property Name="email" Type="varchar" MaxLength="100" />
+          <Property Name="address" Type="text" />
+        </EntityType>
+        <EntityType Name="owners">
+          <Key>
+            <PropertyRef Name="ownersID" />
+          </Key>
+          <Property Name="ownersID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="phone" Type="varchar" MaxLength="20" />
+          <Property Name="email" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Payments">
+          <Key>
+            <PropertyRef Name="PaymentsID" />
+          </Key>
+          <Property Name="PaymentsID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ContractsID" Type="int" />
+          <Property Name="amount" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="payment_date" Type="date" Nullable="false" />
+          <Property Name="status" Type="varchar" MaxLength="20" />
+          <Property Name="month" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Positions">
+          <Key>
+            <PropertyRef Name="positionID" />
+          </Key>
+          <Property Name="positionID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="position_name" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="description" Type="text" />
+          <Property Name="salary" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Properties1">
+          <Key>
+            <PropertyRef Name="PropertiesID" />
+          </Key>
+          <Property Name="PropertiesID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ownerID" Type="int" />
+          <Property Name="address" Type="text" Nullable="false" />
+          <Property Name="type" Type="varchar" MaxLength="50" />
+          <Property Name="area" Type="decimal" Precision="8" Scale="2" />
+          <Property Name="rent_price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="status" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="Role">
+          <Key>
+            <PropertyRef Name="RoleID" />
+          </Key>
+          <Property Name="RoleID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="60" />
+        </EntityType>
+        <EntityType Name="Salaries">
+          <Key>
+            <PropertyRef Name="SalariesID" />
+          </Key>
+          <Property Name="SalariesID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="employee_id" Type="int" Nullable="false" />
+          <Property Name="positionID" Type="int" Nullable="false" />
+          <Property Name="period" Type="date" Nullable="false" />
+          <Property Name="salary_amount" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="bonus" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="deduction" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="net_amount" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="payment_date" Type="date" />
+          <Property Name="status" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="Tenants">
+          <Key>
+            <PropertyRef Name="TenantsID" />
+          </Key>
+          <Property Name="TenantsID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="phone" Type="varchar" MaxLength="20" />
+          <Property Name="email" Type="varchar" MaxLength="100" />
+          <Property Name="passport" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="60" />
+          <Property Name="Password" Type="nvarchar" MaxLength="60" />
+          <Property Name="RoleID" Type="int" />
+        </EntityType>
+        <Association Name="FK__Accountin__Bank___6477ECF3">
+          <End Role="Bank_accounts" Type="Self.Bank_accounts" Multiplicity="0..1" />
+          <End Role="Accounting_entries" Type="Self.Accounting_entries" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bank_accounts">
+              <PropertyRef Name="Bank_accounts" />
+            </Principal>
+            <Dependent Role="Accounting_entries">
+              <PropertyRef Name="Bank_accounts" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Contracts__Prope__4CA06362">
+          <End Role="Properties1" Type="Self.Properties1" Multiplicity="0..1" />
+          <End Role="Contracts" Type="Self.Contracts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Properties1">
+              <PropertyRef Name="PropertiesID" />
+            </Principal>
+            <Dependent Role="Contracts">
+              <PropertyRef Name="PropertiesID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Contracts__Tenan__4D94879B">
+          <End Role="Tenants" Type="Self.Tenants" Multiplicity="0..1" />
+          <End Role="Contracts" Type="Self.Contracts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tenants">
+              <PropertyRef Name="TenantsID" />
+            </Principal>
+            <Dependent Role="Contracts">
+              <PropertyRef Name="TenantsID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Employees__posit__3E52440B">
+          <End Role="Positions" Type="Self.Positions" Multiplicity="0..1" />
+          <End Role="Employees" Type="Self.Employees" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Positions">
+              <PropertyRef Name="positionID" />
+            </Principal>
+            <Dependent Role="Employees">
+              <PropertyRef Name="positionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Payments__Contra__52593CB8">
+          <End Role="Contracts" Type="Self.Contracts" Multiplicity="0..1" />
+          <End Role="Payments" Type="Self.Payments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Contracts">
+              <PropertyRef Name="ContractsID" />
+            </Principal>
+            <Dependent Role="Payments">
+              <PropertyRef Name="ContractsID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Propertie__owner__45F365D3">
+          <End Role="owners" Type="Self.owners" Multiplicity="0..1" />
+          <End Role="Properties1" Type="Self.Properties1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="owners">
+              <PropertyRef Name="ownersID" />
+            </Principal>
+            <Dependent Role="Properties1">
+              <PropertyRef Name="ownerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Salaries__employ__59063A47">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="1" />
+          <End Role="Salaries" Type="Self.Salaries" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="employee_id" />
+            </Principal>
+            <Dependent Role="Salaries">
+              <PropertyRef Name="employee_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Salaries__positi__59FA5E80">
+          <End Role="Positions" Type="Self.Positions" Multiplicity="1" />
+          <End Role="Salaries" Type="Self.Salaries" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Positions">
+              <PropertyRef Name="positionID" />
+            </Principal>
+            <Dependent Role="Salaries">
+              <PropertyRef Name="positionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Users__RoleID__398D8EEE">
+          <End Role="Role" Type="Self.Role" Multiplicity="0..1" />
+          <End Role="Users" Type="Self.Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Role">
+              <PropertyRef Name="RoleID" />
+            </Principal>
+            <Dependent Role="Users">
+              <PropertyRef Name="RoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище NovoModelContainer">
+          <EntitySet Name="Accounting_entries" EntityType="Self.Accounting_entries" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Bank_accounts" EntityType="Self.Bank_accounts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Contracts" EntityType="Self.Contracts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Employees" EntityType="Self.Employees" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="owners" EntityType="Self.owners" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Payments" EntityType="Self.Payments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Positions" EntityType="Self.Positions" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Properties1" EntityType="Self.Properties1" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Role" EntityType="Self.Role" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Salaries" EntityType="Self.Salaries" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tenants" EntityType="Self.Tenants" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Accountin__Bank___6477ECF3" Association="Self.FK__Accountin__Bank___6477ECF3">
+            <End Role="Bank_accounts" EntitySet="Bank_accounts" />
+            <End Role="Accounting_entries" EntitySet="Accounting_entries" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Contracts__Prope__4CA06362" Association="Self.FK__Contracts__Prope__4CA06362">
+            <End Role="Properties1" EntitySet="Properties1" />
+            <End Role="Contracts" EntitySet="Contracts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Contracts__Tenan__4D94879B" Association="Self.FK__Contracts__Tenan__4D94879B">
+            <End Role="Tenants" EntitySet="Tenants" />
+            <End Role="Contracts" EntitySet="Contracts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Employees__posit__3E52440B" Association="Self.FK__Employees__posit__3E52440B">
+            <End Role="Positions" EntitySet="Positions" />
+            <End Role="Employees" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Payments__Contra__52593CB8" Association="Self.FK__Payments__Contra__52593CB8">
+            <End Role="Contracts" EntitySet="Contracts" />
+            <End Role="Payments" EntitySet="Payments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Propertie__owner__45F365D3" Association="Self.FK__Propertie__owner__45F365D3">
+            <End Role="owners" EntitySet="owners" />
+            <End Role="Properties1" EntitySet="Properties1" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Salaries__employ__59063A47" Association="Self.FK__Salaries__employ__59063A47">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="Salaries" EntitySet="Salaries" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Salaries__positi__59FA5E80" Association="Self.FK__Salaries__positi__59FA5E80">
+            <End Role="Positions" EntitySet="Positions" />
+            <End Role="Salaries" EntitySet="Salaries" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Users__RoleID__398D8EEE" Association="Self.FK__Users__RoleID__398D8EEE">
+            <End Role="Role" EntitySet="Role" />
+            <End Role="Users" EntitySet="Users" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="NovoModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Accounting_entries">
+          <Key>
+            <PropertyRef Name="Accounting_entriesID" />
+          </Key>
+          <Property Name="Accounting_entriesID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="entry_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Bank_accounts" Type="Int32" />
+          <Property Name="amount" Type="Decimal" Precision="15" Scale="2" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="document_number" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="category" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Bank_accounts1" Relationship="Self.FK__Accountin__Bank___6477ECF3" FromRole="Accounting_entries" ToRole="Bank_accounts" />
+        </EntityType>
+        <EntityType Name="Bank_accounts">
+          <Key>
+            <PropertyRef Name="Bank_accounts1" />
+          </Key>
+          <Property Name="Bank_accounts1" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="account_number" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="bank_name" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="currency" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="balance" Type="Decimal" Precision="15" Scale="2" />
+          <NavigationProperty Name="Accounting_entries" Relationship="Self.FK__Accountin__Bank___6477ECF3" FromRole="Bank_accounts" ToRole="Accounting_entries" />
+        </EntityType>
+        <EntityType Name="Contracts">
+          <Key>
+            <PropertyRef Name="ContractsID" />
+          </Key>
+          <Property Name="ContractsID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PropertiesID" Type="Int32" />
+          <Property Name="TenantsID" Type="Int32" />
+          <Property Name="start_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="end_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="monthly_rent" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="deposit" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Tenants" Relationship="Self.FK__Contracts__Tenan__4D94879B" FromRole="Contracts" ToRole="Tenants" />
+          <NavigationProperty Name="Payments" Relationship="Self.FK__Payments__Contra__52593CB8" FromRole="Contracts" ToRole="Payments" />
+          <NavigationProperty Name="Properties1" Relationship="NovoModel.FK__Contracts__Prope__4CA063621" FromRole="Contracts" ToRole="Properties1" />
+        </EntityType>
+        <EntityType Name="Employees">
+          <Key>
+            <PropertyRef Name="employee_id" />
+          </Key>
+          <Property Name="employee_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Fullname" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="positionID" Type="Int32" />
+          <Property Name="birthday" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="salary" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Positions" Relationship="Self.FK__Employees__posit__3E52440B" FromRole="Employees" ToRole="Positions" />
+          <NavigationProperty Name="Salaries" Relationship="Self.FK__Salaries__employ__59063A47" FromRole="Employees" ToRole="Salaries" />
+        </EntityType>
+        <EntityType Name="owners">
+          <Key>
+            <PropertyRef Name="ownersID" />
+          </Key>
+          <Property Name="ownersID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Properties1" Relationship="NovoModel.FK__Propertie__owner__45F365D31" FromRole="owners" ToRole="Properties1" />
+        </EntityType>
+        <EntityType Name="Payments">
+          <Key>
+            <PropertyRef Name="PaymentsID" />
+          </Key>
+          <Property Name="PaymentsID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ContractsID" Type="Int32" />
+          <Property Name="amount" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="payment_date" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Contracts" Relationship="Self.FK__Payments__Contra__52593CB8" FromRole="Payments" ToRole="Contracts" />
+          <Property Name="month" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Positions">
+          <Key>
+            <PropertyRef Name="positionID" />
+          </Key>
+          <Property Name="positionID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="position_name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Employees" Relationship="Self.FK__Employees__posit__3E52440B" FromRole="Positions" ToRole="Employees" />
+          <NavigationProperty Name="Salaries" Relationship="Self.FK__Salaries__positi__59FA5E80" FromRole="Positions" ToRole="Salaries" />
+          <Property Name="salary" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Role">
+          <Key>
+            <PropertyRef Name="RoleID" />
+          </Key>
+          <Property Name="RoleID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="60" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Users" Relationship="Self.FK__Users__RoleID__398D8EEE" FromRole="Role" ToRole="Users" />
+        </EntityType>
+        <EntityType Name="Salaries">
+          <Key>
+            <PropertyRef Name="SalariesID" />
+          </Key>
+          <Property Name="SalariesID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="employee_id" Type="Int32" Nullable="false" />
+          <Property Name="positionID" Type="Int32" Nullable="false" />
+          <Property Name="period" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="salary_amount" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="bonus" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="deduction" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="net_amount" Type="Decimal" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="payment_date" Type="DateTime" Precision="0" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Employees" Relationship="Self.FK__Salaries__employ__59063A47" FromRole="Salaries" ToRole="Employees" />
+          <NavigationProperty Name="Positions" Relationship="Self.FK__Salaries__positi__59FA5E80" FromRole="Salaries" ToRole="Positions" />
+        </EntityType>
+        <EntityType Name="Tenants">
+          <Key>
+            <PropertyRef Name="TenantsID" />
+          </Key>
+          <Property Name="TenantsID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="passport" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Contracts" Relationship="Self.FK__Contracts__Tenan__4D94879B" FromRole="Tenants" ToRole="Contracts" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Login" Type="String" MaxLength="60" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" MaxLength="60" FixedLength="false" Unicode="true" />
+          <Property Name="RoleID" Type="Int32" />
+          <NavigationProperty Name="Role" Relationship="Self.FK__Users__RoleID__398D8EEE" FromRole="Users" ToRole="Role" />
+        </EntityType>
+        <Association Name="FK__Accountin__Bank___6477ECF3">
+          <End Role="Bank_accounts" Type="Self.Bank_accounts" Multiplicity="0..1" />
+          <End Role="Accounting_entries" Type="Self.Accounting_entries" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bank_accounts">
+              <PropertyRef Name="Bank_accounts1" />
+            </Principal>
+            <Dependent Role="Accounting_entries">
+              <PropertyRef Name="Bank_accounts" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Contracts__Tenan__4D94879B">
+          <End Role="Tenants" Type="Self.Tenants" Multiplicity="0..1" />
+          <End Role="Contracts" Type="Self.Contracts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tenants">
+              <PropertyRef Name="TenantsID" />
+            </Principal>
+            <Dependent Role="Contracts">
+              <PropertyRef Name="TenantsID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Payments__Contra__52593CB8">
+          <End Role="Contracts" Type="Self.Contracts" Multiplicity="0..1" />
+          <End Role="Payments" Type="Self.Payments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Contracts">
+              <PropertyRef Name="ContractsID" />
+            </Principal>
+            <Dependent Role="Payments">
+              <PropertyRef Name="ContractsID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Employees__posit__3E52440B">
+          <End Role="Positions" Type="Self.Positions" Multiplicity="0..1" />
+          <End Role="Employees" Type="Self.Employees" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Positions">
+              <PropertyRef Name="positionID" />
+            </Principal>
+            <Dependent Role="Employees">
+              <PropertyRef Name="positionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Salaries__employ__59063A47">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="1" />
+          <End Role="Salaries" Type="Self.Salaries" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="employee_id" />
+            </Principal>
+            <Dependent Role="Salaries">
+              <PropertyRef Name="employee_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Salaries__positi__59FA5E80">
+          <End Role="Positions" Type="Self.Positions" Multiplicity="1" />
+          <End Role="Salaries" Type="Self.Salaries" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Positions">
+              <PropertyRef Name="positionID" />
+            </Principal>
+            <Dependent Role="Salaries">
+              <PropertyRef Name="positionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Users__RoleID__398D8EEE">
+          <End Role="Role" Type="Self.Role" Multiplicity="0..1" />
+          <End Role="Users" Type="Self.Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Role">
+              <PropertyRef Name="RoleID" />
+            </Principal>
+            <Dependent Role="Users">
+              <PropertyRef Name="RoleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="NovoEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Accounting_entries" EntityType="Self.Accounting_entries" />
+          <EntitySet Name="Bank_accounts" EntityType="Self.Bank_accounts" />
+          <EntitySet Name="Contracts" EntityType="Self.Contracts" />
+          <EntitySet Name="Employees" EntityType="Self.Employees" />
+          <EntitySet Name="owners" EntityType="Self.owners" />
+          <EntitySet Name="Payments" EntityType="Self.Payments" />
+          <EntitySet Name="Positions" EntityType="Self.Positions" />
+          <EntitySet Name="Role" EntityType="Self.Role" />
+          <EntitySet Name="Salaries" EntityType="Self.Salaries" />
+          <EntitySet Name="Tenants" EntityType="Self.Tenants" />
+          <EntitySet Name="Users" EntityType="Self.Users" />
+          <AssociationSet Name="FK__Accountin__Bank___6477ECF3" Association="Self.FK__Accountin__Bank___6477ECF3">
+            <End Role="Bank_accounts" EntitySet="Bank_accounts" />
+            <End Role="Accounting_entries" EntitySet="Accounting_entries" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Contracts__Tenan__4D94879B" Association="Self.FK__Contracts__Tenan__4D94879B">
+            <End Role="Tenants" EntitySet="Tenants" />
+            <End Role="Contracts" EntitySet="Contracts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Payments__Contra__52593CB8" Association="Self.FK__Payments__Contra__52593CB8">
+            <End Role="Contracts" EntitySet="Contracts" />
+            <End Role="Payments" EntitySet="Payments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Employees__posit__3E52440B" Association="Self.FK__Employees__posit__3E52440B">
+            <End Role="Positions" EntitySet="Positions" />
+            <End Role="Employees" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Salaries__employ__59063A47" Association="Self.FK__Salaries__employ__59063A47">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="Salaries" EntitySet="Salaries" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Salaries__positi__59FA5E80" Association="Self.FK__Salaries__positi__59FA5E80">
+            <End Role="Positions" EntitySet="Positions" />
+            <End Role="Salaries" EntitySet="Salaries" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Users__RoleID__398D8EEE" Association="Self.FK__Users__RoleID__398D8EEE">
+            <End Role="Role" EntitySet="Role" />
+            <End Role="Users" EntitySet="Users" />
+          </AssociationSet>
+          <EntitySet Name="Properties1" EntityType="NovoModel.Properties1" />
+          <AssociationSet Name="FK__Contracts__Prope__4CA063621" Association="NovoModel.FK__Contracts__Prope__4CA063621">
+            <End Role="Properties1" EntitySet="Properties1" />
+            <End Role="Contracts" EntitySet="Contracts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Propertie__owner__45F365D31" Association="NovoModel.FK__Propertie__owner__45F365D31">
+            <End Role="owners" EntitySet="owners" />
+            <End Role="Properties1" EntitySet="Properties1" />
+          </AssociationSet>
+          <EntitySet Name="sysdiagrams" EntityType="NovoModel.sysdiagrams" />
+        </EntityContainer>
+        <EntityType Name="Properties1">
+          <Key>
+            <PropertyRef Name="PropertiesID" />
+          </Key>
+          <Property Name="PropertiesID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ownerID" Type="Int32" />
+          <Property Name="address" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="area" Type="Decimal" Precision="8" Scale="2" />
+          <Property Name="rent_price" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Contracts" Relationship="NovoModel.FK__Contracts__Prope__4CA063621" FromRole="Properties1" ToRole="Contracts" />
+          <NavigationProperty Name="owners" Relationship="NovoModel.FK__Propertie__owner__45F365D31" FromRole="Properties1" ToRole="owners" />
+        </EntityType>
+        <Association Name="FK__Contracts__Prope__4CA063621">
+          <End Type="NovoModel.Properties1" Role="Properties1" Multiplicity="0..1" />
+          <End Type="NovoModel.Contracts" Role="Contracts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Properties1">
+              <PropertyRef Name="PropertiesID" />
+            </Principal>
+            <Dependent Role="Contracts">
+              <PropertyRef Name="PropertiesID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Propertie__owner__45F365D31">
+          <End Type="NovoModel.owners" Role="owners" Multiplicity="0..1" />
+          <End Type="NovoModel.Properties1" Role="Properties1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="owners">
+              <PropertyRef Name="ownersID" />
+            </Principal>
+            <Dependent Role="Properties1">
+              <PropertyRef Name="ownerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище NovoModelContainer" CdmEntityContainer="NovoEntities">
+          <EntitySetMapping Name="Accounting_entries">
+            <EntityTypeMapping TypeName="NovoModel.Accounting_entries">
+              <MappingFragment StoreEntitySet="Accounting_entries">
+                <ScalarProperty Name="Accounting_entriesID" ColumnName="Accounting_entriesID" />
+                <ScalarProperty Name="entry_date" ColumnName="entry_date" />
+                <ScalarProperty Name="Bank_accounts" ColumnName="Bank_accounts" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="document_number" ColumnName="document_number" />
+                <ScalarProperty Name="category" ColumnName="category" />
+                <ScalarProperty Name="status" ColumnName="status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Bank_accounts">
+            <EntityTypeMapping TypeName="NovoModel.Bank_accounts">
+              <MappingFragment StoreEntitySet="Bank_accounts">
+                <ScalarProperty Name="Bank_accounts1" ColumnName="Bank_accounts" />
+                <ScalarProperty Name="account_number" ColumnName="account_number" />
+                <ScalarProperty Name="bank_name" ColumnName="bank_name" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="balance" ColumnName="balance" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Contracts">
+            <EntityTypeMapping TypeName="NovoModel.Contracts">
+              <MappingFragment StoreEntitySet="Contracts">
+                <ScalarProperty Name="ContractsID" ColumnName="ContractsID" />
+                <ScalarProperty Name="PropertiesID" ColumnName="PropertiesID" />
+                <ScalarProperty Name="TenantsID" ColumnName="TenantsID" />
+                <ScalarProperty Name="start_date" ColumnName="start_date" />
+                <ScalarProperty Name="end_date" ColumnName="end_date" />
+                <ScalarProperty Name="monthly_rent" ColumnName="monthly_rent" />
+                <ScalarProperty Name="deposit" ColumnName="deposit" />
+                <ScalarProperty Name="status" ColumnName="status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Employees">
+            <EntityTypeMapping TypeName="NovoModel.Employees">
+              <MappingFragment StoreEntitySet="Employees">
+                <ScalarProperty Name="employee_id" ColumnName="employee_id" />
+                <ScalarProperty Name="Fullname" ColumnName="Fullname" />
+                <ScalarProperty Name="positionID" ColumnName="positionID" />
+                <ScalarProperty Name="birthday" ColumnName="birthday" />
+                <ScalarProperty Name="salary" ColumnName="salary" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="address" ColumnName="address" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="owners">
+            <EntityTypeMapping TypeName="NovoModel.owners">
+              <MappingFragment StoreEntitySet="owners">
+                <ScalarProperty Name="ownersID" ColumnName="ownersID" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="email" ColumnName="email" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Payments">
+            <EntityTypeMapping TypeName="NovoModel.Payments">
+              <MappingFragment StoreEntitySet="Payments">
+                <ScalarProperty Name="month" ColumnName="month" />
+                <ScalarProperty Name="PaymentsID" ColumnName="PaymentsID" />
+                <ScalarProperty Name="ContractsID" ColumnName="ContractsID" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="payment_date" ColumnName="payment_date" />
+                <ScalarProperty Name="status" ColumnName="status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Positions">
+            <EntityTypeMapping TypeName="NovoModel.Positions">
+              <MappingFragment StoreEntitySet="Positions">
+                <ScalarProperty Name="salary" ColumnName="salary" />
+                <ScalarProperty Name="positionID" ColumnName="positionID" />
+                <ScalarProperty Name="position_name" ColumnName="position_name" />
+                <ScalarProperty Name="description" ColumnName="description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Role">
+            <EntityTypeMapping TypeName="NovoModel.Role">
+              <MappingFragment StoreEntitySet="Role">
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Salaries">
+            <EntityTypeMapping TypeName="NovoModel.Salaries">
+              <MappingFragment StoreEntitySet="Salaries">
+                <ScalarProperty Name="SalariesID" ColumnName="SalariesID" />
+                <ScalarProperty Name="employee_id" ColumnName="employee_id" />
+                <ScalarProperty Name="positionID" ColumnName="positionID" />
+                <ScalarProperty Name="period" ColumnName="period" />
+                <ScalarProperty Name="salary_amount" ColumnName="salary_amount" />
+                <ScalarProperty Name="bonus" ColumnName="bonus" />
+                <ScalarProperty Name="deduction" ColumnName="deduction" />
+                <ScalarProperty Name="net_amount" ColumnName="net_amount" />
+                <ScalarProperty Name="payment_date" ColumnName="payment_date" />
+                <ScalarProperty Name="status" ColumnName="status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tenants">
+            <EntityTypeMapping TypeName="NovoModel.Tenants">
+              <MappingFragment StoreEntitySet="Tenants">
+                <ScalarProperty Name="TenantsID" ColumnName="TenantsID" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="passport" ColumnName="passport" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users">
+            <EntityTypeMapping TypeName="NovoModel.Users">
+              <MappingFragment StoreEntitySet="Users">
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Properties1">
+            <EntityTypeMapping TypeName="NovoModel.Properties1">
+              <MappingFragment StoreEntitySet="Properties1">
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="rent_price" ColumnName="rent_price" />
+                <ScalarProperty Name="area" ColumnName="area" />
+                <ScalarProperty Name="type" ColumnName="type" />
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="ownerID" ColumnName="ownerID" />
+                <ScalarProperty Name="PropertiesID" ColumnName="PropertiesID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="NovoModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="definition" ColumnName="definition" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
